@@ -162,12 +162,29 @@ const footerExit: AircraftPose = {
   fov: 30,
 };
 
+// Reuse the hero GLB and camera rig for all three flight sequences.
+const scenePose = (x: number, y: number, yaw: number, pitch: number, scale: number, roll = 0): AircraftPose => ({
+  position: [x, y, 0.1], rotation: [pitch, yaw, roll], scale,
+  cameraPosition: [0, 0.12, -12], cameraTarget: [0, 0, 0], fov: 32,
+});
+// Camera faces +Z; positive world X is screen-left. Positive yaw
+// turns the calibrated -Z nose toward screen-right.
+const takeoffStart = scenePose(3.1, -0.95, 1.57, 0, 0.25);
+const takeoffEnd = scenePose(-3.5, 1.65, 1.65, 0.12, 0.25);
+const cruiseStart = scenePose(2.8, 0.35, 1.15, 0.04, 0.28);
+const cruiseEnd = scenePose(-3.2, 0.85, 1.65, 0.04, 0.28);
+const landingStart = scenePose(-3.3, 1.65, -1.57, -0.08, 0.25);
+const landingEnd = scenePose(3.2, -0.95, -1.57, 0, 0.25);
+
 const chapterMeta: Array<Omit<FlightChapter, "beats">> = [
   { id: "hero", selector: "#top", useParentSection: false, start: "top top", end: "bottom center" },
+  { id: "takeoff", selector: "#flight-takeoff", useParentSection: false, start: "top top", end: "bottom bottom" },
   { id: "about", selector: "#about", useParentSection: false, start: "top center", end: "bottom center" },
   { id: "roadmap", selector: "#resources", useParentSection: false, start: "top center", end: "bottom center" },
+  { id: "cruise", selector: "#flight-cruise", useParentSection: false, start: "top top", end: "bottom bottom" },
   { id: "statistics", selector: "#published-figures", useParentSection: true, start: "top center", end: "bottom center" },
   { id: "alliances", selector: "#alliances-title", useParentSection: true, start: "top center", end: "bottom center" },
+  { id: "landing", selector: "#flight-landing", useParentSection: false, start: "top top", end: "bottom bottom" },
   { id: "contact", selector: "#contact", useParentSection: false, start: "top center", end: "bottom center" },
   { id: "footer", selector: "footer.site-footer", useParentSection: false, start: "top center", end: "bottom bottom" },
 ];
@@ -179,8 +196,16 @@ const desktopBeats: Record<AircraftChapterId, FlightBeat[]> = {
     { at: 0.7, pose: heroReveal, ease: "power2.in" },
     { at: 1, pose: heroToNose, ease: "power2.inOut" },
   ],
+  takeoff: [
+    { at: 0, pose: takeoffStart },
+    { at: 0.20, pose: scenePose(2.55, -0.95, 1.57, 0, 0.25), ease: "power1.in" },
+    { at: 0.40, pose: scenePose(0.9, -0.95, 1.57, 0, 0.25), ease: "none" },
+    { at: 0.52, pose: scenePose(-0.1, -0.72, 1.57, 0.16, 0.25), ease: "none" },
+    { at: 0.76, pose: scenePose(-1.8, 0.55, 1.65, 0.20, 0.25), ease: "none" },
+    { at: 1, pose: takeoffEnd, ease: "none" },
+  ],
   about: [
-    { at: 0, pose: heroToNose },
+    { at: 0, pose: takeoffEnd },
     { at: 0.42, pose: aboutNose, ease: "power1.inOut" },
     { at: 1, pose: aboutBank, ease: "power2.inOut" },
   ],
@@ -190,8 +215,17 @@ const desktopBeats: Record<AircraftChapterId, FlightBeat[]> = {
     { at: 0.68, pose: roadmapLate, ease: "power1.inOut" },
     { at: 1, pose: roadmapLift, ease: "power2.inOut" },
   ],
+  cruise: [
+    { at: 0, pose: cruiseStart },
+    { at: 0.16, pose: scenePose(1.7, 0.85, 1.25, 0.08, 0.31, -0.18), ease: "none" },
+    { at: 0.34, pose: scenePose(0.65, 1.1, 0.65, 0.04, 0.34, -0.30), ease: "sine.inOut" },
+    { at: 0.52, pose: scenePose(0.1, 0.35, 1.15, -0.06, 0.38, 0.22), ease: "sine.inOut" },
+    { at: 0.72, pose: scenePose(-1.05, 0.15, 1.85, 0.02, 0.34, 0.28), ease: "sine.inOut" },
+    { at: 0.88, pose: scenePose(-2.15, 0.65, 1.65, 0.10, 0.30, -0.12), ease: "none" },
+    { at: 1, pose: cruiseEnd, ease: "none" },
+  ],
   statistics: [
-    { at: 0, pose: roadmapLift },
+    { at: 0, pose: cruiseEnd },
     { at: 0.58, pose: overhead, ease: "power2.inOut" },
     { at: 1, pose: overheadExit, ease: "power1.inOut" },
   ],
@@ -199,8 +233,16 @@ const desktopBeats: Record<AircraftChapterId, FlightBeat[]> = {
     { at: 0, pose: overheadExit },
     { at: 1, pose: alliancesExit, ease: "power2.inOut" },
   ],
+  landing: [
+    { at: 0, pose: landingStart },
+    { at: 0.30, pose: scenePose(-1.9, 0.65, -1.57, -0.08, 0.25), ease: "none" },
+    { at: 0.50, pose: scenePose(-0.65, -0.65, -1.57, 0.08, 0.25), ease: "none" },
+    { at: 0.65, pose: scenePose(0.65, -0.95, -1.57, 0.06, 0.25), ease: "none" },
+    { at: 0.80, pose: scenePose(2.0, -0.95, -1.57, 0, 0.25), ease: "none" },
+    { at: 1, pose: landingEnd, ease: "power2.out" },
+  ],
   contact: [
-    { at: 0, pose: alliancesExit },
+    { at: 0, pose: landingEnd },
     { at: 1, pose: contactLow, ease: "power1.inOut" },
   ],
   footer: [
@@ -256,7 +298,8 @@ function flightFor(options: AdaptOptions, heroDrop: number, aboutDrop: number): 
 /** Phones skip the mid-chapter beats and the overhead camera climb. */
 function simplifyFlight(chapters: FlightChapter[]): FlightChapter[] {
   return chapters.map((chapter) => {
-    const beats =
+    const cinematic = ["takeoff", "cruise", "landing"].includes(chapter.id);
+    const beats = cinematic ? chapter.beats :
       chapter.id === "hero" && chapter.beats.length > 2
         ? [chapter.beats[0], chapter.beats[chapter.beats.length - 2], chapter.beats[chapter.beats.length - 1]]
         : chapter.beats.length > 2
@@ -280,7 +323,7 @@ function simplifyFlight(chapters: FlightChapter[]): FlightChapter[] {
           pose.cameraPosition = [pose.cameraPosition[0], Math.min(pose.cameraPosition[1], 1.25), pose.cameraPosition[2]];
           pose.cameraTarget = [pose.cameraTarget[0], Math.min(pose.cameraTarget[1], 0.4), pose.cameraTarget[2]];
         }
-        const at = beats.length <= 1 ? 0 : index === 0 ? 0 : index === beats.length - 1 ? 1 : 0.62;
+        const at = cinematic ? beat.at : beats.length <= 1 ? 0 : index === 0 ? 0 : index === beats.length - 1 ? 1 : 0.62;
         return { at, ease: beat.ease, pose };
       }),
     };

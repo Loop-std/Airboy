@@ -11,7 +11,7 @@ export function Contact() {
   const copy = dictionary.contact;
 
   return (
-    <section id="contact" className="bg-ivory text-navy">
+    <section id="contact" className="horizon-contact bg-ivory text-navy">
       <div className="mx-auto grid w-full max-w-[90rem] gap-16 px-5 py-24 md:px-10 lg:grid-cols-12 lg:py-32">
         <div className="lg:col-span-5">
           <p className="font-mono text-[0.72rem] tracking-[0.24em] text-sky uppercase">{copy.kicker}</p>

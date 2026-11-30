@@ -6,8 +6,8 @@ import { localeTags } from "@/data/dictionary";
 import { alliances, site } from "@/data/site";
 import { enquirySchema, submitEnquiry, whatsAppHref, type EnquiryInput } from "@/lib/enquiry";
 import { Plane } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useEffect, useMemo, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 
 type FormValues = {
   name: string;
@@ -178,7 +178,27 @@ export function EnquiryForm() {
   const copy = dictionary.contact.form;
   const [phase, setPhase] = useState<Phase>("idle");
   const [issued, setIssued] = useState<IssuedPass | null>(null);
-  const [issuedOn, setIssuedOn] = useState("");
+const [issuedDate, setIssuedDate] = useState<Date | null>(null);
+
+useEffect(() => {
+  const frame = requestAnimationFrame(() => {
+    setIssuedDate(new Date());
+  });
+
+  return () => cancelAnimationFrame(frame);
+}, []);
+
+const issuedOn = useMemo(
+  () =>
+    issuedDate
+      ? new Intl.DateTimeFormat(localeTags[locale], {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }).format(issuedDate)
+      : "—",
+  [issuedDate, locale],
+);
   const {
     register,
     handleSubmit,
@@ -186,23 +206,17 @@ export function EnquiryForm() {
     clearErrors,
     reset,
     getValues,
-    watch,
+    control,
     formState: { errors },
   } = useForm<FormValues>({
     defaultValues: { name: "", email: "", contact: "", language: "", enquiry: "", company: "" },
   });
 
-  const passenger = watch("name");
-  const chosenLanguage = watch("language");
-  const email = watch("email");
-  const contactNumber = watch("contact");
+  const passenger = useWatch({ control, name: "name" });
+  const chosenLanguage = useWatch({ control, name: "language" });
+  const email = useWatch({ control, name: "email" });
+  const contactNumber = useWatch({ control, name: "contact" });
   const ready = [passenger, email, contactNumber, chosenLanguage].filter((value) => value?.trim()).length;
-
-  useEffect(() => {
-    setIssuedOn(
-      new Intl.DateTimeFormat(localeTags[locale], { day: "2-digit", month: "short", year: "numeric" }).format(new Date()),
-    );
-  }, [locale]);
 
   const [noticeHref, setNoticeHref] = useState("https://wa.me/919391323360");
 

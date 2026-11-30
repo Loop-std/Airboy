@@ -116,6 +116,11 @@ function mountFlight(chapters: FlightChapter[], pinScreens: number) {
           ? start + window.innerHeight * pinScreens
           : Math.max(scrollEdge(element, chapter.end), start + 1);
       const span = end - start;
+      if (["takeoff", "cruise", "landing"].includes(chapter.id)) {
+        // Prepare the next scene while its canvas is fading in, not at its first visible frame.
+        const lead = window.innerHeight * 0.18;
+        timeline.to(proxy, { ...toProxy(chapter.beats[0].pose), duration: lead, ease: "sine.inOut" }, Math.max(0, start - lead));
+      }
       for (let index = 1; index < chapter.beats.length; index += 1) {
         placeBeat(start, span, chapter.beats[index - 1], chapter.beats[index]);
       }

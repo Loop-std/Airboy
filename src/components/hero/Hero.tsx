@@ -19,6 +19,7 @@ export function Hero() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { markHeroMediaReady(); return; }
     video.muted = true;
     video.defaultMuted = true;
 
@@ -131,12 +132,11 @@ export function Hero() {
   );
 
   return (
-    <section id="top" ref={root} className="relative min-h-[100svh] overflow-hidden bg-black text-white">
+    <section id="top" ref={root} className="horizon-hero relative min-h-[100svh] overflow-hidden bg-black text-white">
       <div data-hero="media" className="pointer-events-none absolute inset-0 will-change-transform" aria-hidden="true">
         <video
           ref={videoRef}
           className="hero-video absolute inset-0 h-full w-full object-cover"
-          autoPlay
           muted
           loop
           playsInline
@@ -152,7 +152,7 @@ export function Hero() {
         data-hero="stage"
         className="relative z-[2] mx-auto flex min-h-[100svh] w-full max-w-[90rem] flex-col justify-end px-[max(1.25rem,env(safe-area-inset-left))] pt-28 pr-[max(1.25rem,env(safe-area-inset-right))] pb-[max(3.5rem,env(safe-area-inset-bottom))] will-change-transform md:px-10 md:pt-32 lg:justify-center lg:pb-24"
       >
-        <div className="w-full max-w-[22rem] md:max-w-[26rem] lg:max-w-[28rem]">
+        <div className="horizon-hero-copy w-full max-w-[22rem] md:max-w-[26rem] lg:max-w-[34rem]">
           <p data-hero="overline" className="font-display text-[0.72rem] font-medium tracking-[0.22em] text-white/65 uppercase">
             {copy.overline}
           </p>

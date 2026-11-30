@@ -36,7 +36,7 @@ export function AircraftCanvas() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[1]" aria-hidden="true">
+    <div className="pointer-events-none horizon-aircraft fixed inset-0 z-[1]" aria-hidden="true">
       <Canvas
         key={quality.lights + String(quality.antialias)}
         frameloop="demand"

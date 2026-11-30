@@ -23,9 +23,9 @@ export function SiteFooter() {
   }, []);
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer horizon-footer">
       <div className="footer-media" aria-hidden="true">
-        <video className="footer-bg" autoPlay muted loop playsInline preload="auto" poster={POSTER}>
+        <video className="footer-bg" autoPlay muted loop playsInline preload="metadata" poster={POSTER}>
           <source src={VIDEO} type="video/mp4" />
         </video>
       </div>

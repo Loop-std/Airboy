@@ -8,7 +8,7 @@ export function Statistics() {
   const copy = dictionary.stats;
 
   return (
-    <section aria-labelledby="published-figures" className="bg-paper text-navy">
+    <section aria-labelledby="published-figures" className="horizon-stats bg-paper text-navy">
       <div className="mx-auto w-full max-w-[90rem] px-5 py-24 md:px-10 lg:py-32">
         <h2 id="published-figures" className="font-mono text-[0.72rem] tracking-[0.24em] text-sky uppercase">
           {copy.kicker}

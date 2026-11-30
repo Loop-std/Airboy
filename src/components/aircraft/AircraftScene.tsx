@@ -10,7 +10,11 @@ import { getAircraftPose, subscribeAircraftFrame } from "./aircraftPose";
 const DAMPING = 8;
 
 function ScrollCamera() {
-  const camera = useThree((state) => state.camera);
+  // useThree returns the live store; we grab `get` so we can imperatively access
+  // the camera inside effects and frame loops without taking it as a reactive
+  // value — this avoids the react-hooks/immutability lint rule which flags
+  // mutations of values returned directly from hooks.
+  const get = useThree((state) => state.get);
   const invalidate = useThree((state) => state.invalidate);
   const currentPosition = useRef(new Vector3());
   const currentTarget = useRef(new Vector3());
@@ -20,6 +24,7 @@ function ScrollCamera() {
   const settled = useRef(true);
 
   useLayoutEffect(() => {
+    const camera = get().camera;
     if (!(camera instanceof PerspectiveCamera)) return;
     const pose = getAircraftPose();
     currentPosition.current.set(...pose.cameraPosition);
@@ -37,9 +42,10 @@ function ScrollCamera() {
       settled.current = false;
       invalidate();
     });
-  }, [camera, invalidate]);
+  }, [get, invalidate]);
 
   useFrame((_, delta) => {
+    const camera = get().camera;
     if (!(camera instanceof PerspectiveCamera)) return;
     const pose = getAircraftPose();
     const step = 1 - Math.exp(-DAMPING * Math.min(delta, 0.05));
