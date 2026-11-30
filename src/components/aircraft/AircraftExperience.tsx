@@ -56,14 +56,6 @@ function chooseMode(): ExperienceMode {
   return "live";
 }
 
-function AircraftFallback() {
-  return (
-    <div className="pointer-events-none absolute top-[22vh] right-[5vw] z-[1] hidden w-[min(34vw,26rem)] lg:block" aria-hidden="true">
-      <img src="/media/addon-04-flight-school.jpg" alt="" className="aspect-[4/5] w-full object-cover" />
-    </div>
-  );
-}
-
 export function AircraftExperience() {
   const [mode, setMode] = useState<ExperienceMode>("pending");
 
@@ -97,7 +89,7 @@ export function AircraftExperience() {
   useAircraftScroll(mode === "live");
 
   if (mode === "pending") return null;
-  if (mode === "fallback") return <AircraftFallback />;
+  if (mode === "fallback") return null;
 
   return (
     <AircraftErrorBoundary onFail={() => setMode("fallback")}>

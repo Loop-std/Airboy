@@ -1,3 +1,5 @@
+import { FlightScene, FlightSound } from "@/components/horizon/FlightScenes";
+import { HorizonProgress } from "@/components/horizon/Horizon";
 import { AircraftExperience } from "@/components/aircraft/AircraftExperience";
 import { SiteIntro } from "@/components/intro/SiteIntro";
 import { SiteFooter } from "@/components/footer/SiteFooter";
@@ -15,12 +17,17 @@ export default function HomePage() {
       <SiteIntro />
       <AircraftExperience />
       <SiteHeader />
+      <HorizonProgress />
+      <FlightSound />
       <main id="main">
         <Hero />
+        <FlightScene kind="takeoff" />
         <Introduction />
         <Roadmap />
+        <FlightScene kind="cruise" />
         <Statistics />
         <Alliances />
+        <FlightScene kind="landing" />
         <Contact />
       </main>
       <SiteFooter />

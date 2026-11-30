@@ -2,6 +2,7 @@
 
 import { gsap, useGSAP } from "@/components/animations/gsap";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { HorizonConnections } from "@/components/horizon/Horizon";
 import { alliances } from "@/data/site";
 import type { Locale } from "@/types/content";
 import Image from "next/image";
@@ -82,6 +83,7 @@ export function Alliances() {
           {copy.title}
         </h2>
 
+        <HorizonConnections />
         <div className="mt-12" role="table" aria-label={copy.title}>
           <div
             role="row"

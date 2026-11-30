@@ -2,25 +2,32 @@
 
 import { gsap, ScrollTrigger, useGSAP } from "@/components/animations/gsap";
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { introScrollScreens } from "@/components/aircraft/aircraftFlight";
 import { markIntroComplete } from "./introGate";
+
+function prefersReducedMotion() {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function SiteIntro() {
   const root = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
-
-  useLayoutEffect(() => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    markIntroComplete();
-    setVisible(false);
-  }, []);
+  // Derive initial visibility synchronously via a lazy initialiser so we never
+  // render the intro at all for users who prefer reduced motion. markIntroComplete
+  // is also called here so the rest of the app doesn't wait on the animation.
+  const [visible] = useState(() => {
+    if (prefersReducedMotion()) {
+      markIntroComplete();
+      return false;
+    }
+    return true;
+  });
 
   useGSAP(
     () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (prefersReducedMotion()) return;
       const frameEl = frame.current;
       const logoEl = logo.current;
       const hero = document.getElementById("top");
@@ -60,9 +67,25 @@ export function SiteIntro() {
   return (
     <div ref={root} className="site-intro pointer-events-none fixed inset-0 z-40">
       <div ref={frame} className="absolute inset-0 origin-center will-change-transform">
-        <img src="/media/window/sky.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <img src="/media/window/outer.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <img src="/media/window/inner.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <Image
+          src="/media/window/sky.webp"
+          alt=""
+          fill
+          className="absolute inset-0 h-full w-full object-cover"
+          priority
+        />
+        <Image
+          src="/media/window/outer.webp"
+          alt=""
+          fill
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <Image
+          src="/media/window/inner.webp"
+          alt=""
+          fill
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       </div>
       <div ref={logo} className="absolute inset-0 flex items-center justify-center">
         <Image

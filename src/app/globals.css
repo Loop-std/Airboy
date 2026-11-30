@@ -648,3 +648,132 @@ body {
     transform: translate3d(0, 0, 0);
   }
 }
+
+/* PROJECT HORIZON — shared editorial and flight language */
+:root { --horizon-night:#0b1520; --horizon-cream:#f3efe6; --horizon-gold:#c4a477; }
+@theme inline { --color-navy:#173b49; --color-deep:#405960; --color-ivory:#f3efe6; --color-sky:#537d91; }
+html { scroll-padding-top: 6rem; }
+body { background:var(--horizon-night); }
+main > section { position:relative; }
+main h2, main h3 { text-wrap:balance; }
+.horizon-hero { background: #101f2c url('/media/aviation-about.jpg') center/cover; }
+.horizon-hero .hero-video-shade { background:linear-gradient(90deg,#08121beF 0%,#08121ba8 37%,#08121b20 75%),linear-gradient(0deg,#0b1520 0%,transparent 40%); }
+.horizon-hero-copy h1 { font-size:clamp(2.8rem,5.8vw,6rem); line-height:1.01; letter-spacing:-.055em; }
+.horizon-hero-copy { padding-block:2rem; }
+.horizon-aircraft { transition:opacity .65s ease; }
+html[data-horizon-scene]:not([data-horizon-scene="0"]) .horizon-aircraft { opacity:0; }
+.horizon-intro { position:fixed; inset:0; z-index:100; overflow:hidden; background:#0b1520; animation:horizon-intro 1.7s both; }
+.horizon-window { position:absolute; inset:0; background:url('/media/window/inner.webp') center/cover,url('/media/window/outer.webp') center/cover,url('/media/window/sky.webp') center/cover; animation:horizon-window 1.7s both; }
+.horizon-intro button { position:absolute; bottom:2rem; right:2rem; color:white; background:#0b1520; border:1px solid #ffffff66; padding:.8rem 1.4rem; border-radius:99px; }
+@keyframes horizon-window { 0%,20%{transform:scale(1)} 100%{transform:scale(4)} }
+@keyframes horizon-intro { 0%,55%{opacity:1} 100%{opacity:0;visibility:hidden} }
+.horizon-progress { position:fixed; z-index:48; left:0; right:0; top:4.5rem; color:#e8d3ae; pointer-events:none; }
+.horizon-progress-track { height:2px; background:#c4a47733; }
+.horizon-progress-track:before { content:""; display:block; height:100%; width:var(--flight-progress,0%); background:#c4a477; }
+.horizon-progress nav { display:flex; position:fixed; bottom:1.2rem; right:1.2rem; padding:.4rem; background:#0b1520ed; border:1px solid #c4a47755; border-radius:99px; pointer-events:auto; }
+.horizon-progress nav a { padding:.4rem .55rem; font: .65rem var(--font-mono),monospace; border-radius:99px; }
+.horizon-progress nav a[aria-current] { background:#e8d3ae; color:#0b1520; }
+.horizon-progress-label { position:fixed; bottom:3.9rem; right:1.4rem; background:#0b1520; color:#e8d3ae; padding:.3rem .7rem; font-size:.72rem; border-radius:4px; }
+#about { background:linear-gradient(180deg,#dce8ec,var(--horizon-cream) 30%); }
+#about figure > div { border-radius: 50% 50% 4px 4px / 23% 23% 4px 4px; }
+.horizon-roadmap { background:var(--horizon-night); color:var(--horizon-cream); padding:clamp(4rem,9vw,9rem) max(5vw,1.25rem); }
+.horizon-roadmap-intro,.horizon-roadmap-grid { max-width:84rem; margin:auto; }
+.horizon-kicker { color:#c4a477; font: .72rem var(--font-mono),monospace; letter-spacing:.16em; text-transform:uppercase; }
+.horizon-roadmap h2 { font-size:clamp(2.8rem,6vw,6rem); line-height:1.04; letter-spacing:-.045em; max-width:17ch; margin:1.5rem 0; }
+.horizon-roadmap p:not(.horizon-kicker) { color:#c1d0d5; max-width:55ch; line-height:1.75; }
+.horizon-roadmap-sub { border-top:1px solid #ffffff30; margin-top:3rem; padding-top:2rem; }
+.horizon-roadmap h3 { font-size:clamp(1.8rem,3.5vw,3.5rem); line-height:1.1; margin:1rem 0; }
+.horizon-roadmap-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:7vw; margin-top:4rem; align-items:start; }
+.horizon-roadmap-sticky { position:sticky; top:clamp(6rem,15vh,9rem); }
+.horizon-roadmap-image { position:relative; aspect-ratio: 5/4; overflow:hidden; border-radius: 48% 48% 5px 5px / 18% 18% 5px 5px; background:#243947; }
+.horizon-roadmap-image > div { position:absolute; inset:0; opacity:0; transform:scale(1.06); transition:opacity .65s,transform 1.2s; }
+.horizon-roadmap-image > .is-current { opacity:1; transform:scale(1); }
+.horizon-roadmap-image > span { position:absolute; bottom:1rem; left:1rem; background:#0b1520; padding:.65rem 1rem; font-family:monospace; }
+.horizon-waypoints { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:1rem; }
+.horizon-waypoints a,.horizon-country-buttons button { padding:.55rem .7rem; border:1px solid #ffffff40; border-radius:3px; font-size:.8rem; }
+.horizon-waypoints a[aria-current],.horizon-country-buttons button[aria-pressed=true] { background:#e4bc85; color:#0b1520; }
+.horizon-waypoint { min-height:48vh; display:flex; flex-direction:column; justify-content:center; padding:2rem 0; border-bottom:1px solid #ffffff25; }
+.horizon-mobile-image { display:none; position:relative; aspect-ratio:16/10; margin-top:1.5rem; overflow:hidden; }
+.horizon-cruise { min-height:75svh; display:grid; place-items:center; overflow:hidden; isolation:isolate; background:linear-gradient(#24495f,#a8c5d2 58%,#f3efe6); color:white; }
+.horizon-clouds { position:absolute; inset:-15%; z-index:-1; background:radial-gradient(ellipse at 15% 77%,#fff 0%,transparent 27%),radial-gradient(ellipse at 72% 82%,#fff 0%,transparent 32%),radial-gradient(ellipse at 45% 95%,#fff 0%,transparent 42%); filter:blur(16px); animation:horizon-cloud 18s ease-in-out infinite alternate; }
+@keyframes horizon-cloud { to { transform:translate3d(5%,-3%,0) scale(1.1); } }
+.horizon-cruise-content { text-align:center; max-width:75rem; padding:3rem; text-shadow:0 2px 24px #0b152099; }
+.horizon-cruise-content h2 { font-size:clamp(3rem,7vw,7rem); line-height:1.05; letter-spacing:-.05em; margin:1rem 0 2rem; }
+.horizon-horizon-line { height:1px; max-width:15rem; margin:auto; background:#ffffffaa; }
+.horizon-stats { background:var(--horizon-night); color:var(--horizon-cream); }
+.horizon-stats dt,.horizon-stats p,.horizon-stats h2 { color:#b6cbd5; }
+.horizon-stats dl > div { border-color:#ffffff30; background:radial-gradient(ellipse at 50% 100%,#527a8c33,transparent 70%); }
+.horizon-stats dd { color:#e8d3ae; }
+.horizon-connections { display:grid; grid-template-columns:1.4fr 1fr; gap:3rem; margin-top:3rem; padding:clamp(1rem,4vw,3rem); background:#101f2c; color:#f3efe6; border-radius:4px; }
+.horizon-connections svg { width:100%; }
+.horizon-connections p { font-size:.8rem; color:#c1d0d5; }
+.horizon-connections .horizon-connection-title { font-size:clamp(1.8rem,3vw,3rem); color:#e4bc85; margin-bottom:1.5rem; }
+.horizon-country-buttons { display:flex; flex-wrap:wrap; gap:.5rem; }
+.horizon-contact { background:linear-gradient(150deg,#e4e9e7,#f3efe6 50%,#e7cfae); }
+.horizon-footer .footer-media { opacity:.55; }
+.horizon-footer { background:#0b1520; }
+:focus-visible { outline:2px solid #b78b51; outline-offset:4px; }
+@media(max-width:1023px) { .horizon-roadmap-grid,.horizon-connections { display:block; } .horizon-roadmap-sticky { display:none; } .horizon-mobile-image { display:block; } .horizon-waypoint { min-height:0; padding:3rem 0; } .horizon-connections > div+div { margin-top:1.5rem; } .horizon-aircraft { display:none; } .horizon-progress nav,.horizon-progress-label { display:none; } }
+@media(prefers-reduced-motion:reduce) { .horizon-clouds,.horizon-intro,.horizon-window { animation:none; } .horizon-intro { display:none; } .horizon-roadmap-image > div,.horizon-aircraft { transition:none; } .hero-video,.footer-bg { display:none; } }
+/* Flight film: scroll-scrubbed, local assets, no extra dependencies. */
+.flight-scene { --flight:0; height:185svh; position:relative; background:#142b3d; }
+.flight-stage { position:sticky; top:0; height:100svh; overflow:hidden; isolation:isolate; color:white; }
+.flight-sky { position:absolute; inset:0; background:linear-gradient(180deg,#1a3e5c,#91bacb 65%,#e9d9bd); }
+.flight-cloud-layer { position:absolute; inset:-10%; background:url('/media/window/clouds.webp') center/cover no-repeat; transform:translate3d(calc(var(--flight)*-9%),calc(var(--flight)*8%),0) scale(1.15); opacity:.85; }
+.flight-ground { position:absolute; inset:48% -35% -55%; background:linear-gradient(#61766b,#293e37); transform:perspective(550px) rotateX(55deg) translateY(calc(var(--flight)*65%)); transform-origin:50% 0; }
+.flight-runway { position:absolute; inset:0 36%; background:repeating-linear-gradient(180deg,transparent 0 70px,#f5e7ca 70px 110px,transparent 110px 180px) center/7px 100% no-repeat,#303b43; border-inline:4px solid #e7e2cd; background-position:center calc(var(--flight)*900px); box-shadow:0 0 0 5px #63716e; }
+.flight-silhouette { position:absolute; width:clamp(170px,34vw,520px); left:50%; top:56%; transform:translate(calc(-65% + var(--flight)*35vw),calc(-30% - var(--flight)*37vh)) rotate(calc(var(--flight)*-13deg)); filter:drop-shadow(0 12px 20px #122c4755); }
+.flight-scene-copy { position:absolute; inset:auto 7vw 9vh; max-width:75rem; text-shadow:0 2px 22px #08121b; }
+.flight-scene-copy span { font: .75rem monospace; letter-spacing:.2em; }
+.flight-scene-copy h2 { font-size:clamp(2.6rem,7vw,7rem); line-height:1; margin-top:1rem; letter-spacing:-.045em; }
+.flight-cruise .flight-ground { display:none; }
+.flight-cruise .flight-silhouette { top:40%; transform:translate(calc(-100% + var(--flight)*50vw),-50%) rotate(-5deg); }
+.flight-landing .flight-sky { background:linear-gradient(#273e59,#cf9277 60%,#f1c58c); }
+.flight-landing .flight-ground { transform:perspective(550px) rotateX(55deg) translateY(calc((1 - var(--flight))*65%)); }
+.flight-landing .flight-silhouette { transform:translate(calc(-15% - var(--flight)*35vw),calc(-40vh + var(--flight)*40vh)) rotate(calc((1 - var(--flight))*9deg)); }
+.flight-sound { position:fixed; z-index:60; bottom:1rem; left:1rem; background:#101f2cf0; color:#fff; border:1px solid #c4a477; border-radius:99px; padding:.65rem 1rem; font-size:.75rem; }
+.horizon-footer .footer-media { display:none; }
+.horizon-footer { min-height:45svh; height:auto; background:#0b1520; background-image:none; color:#f3efe6; }
+.horizon-footer .footer-inner { color:#f3efe6; }
+.horizon-footer .footer-inner a,.horizon-footer .legal,.horizon-footer .brand-name { color:#f3efe6; }
+.horizon-stats { background:linear-gradient(90deg,#0b1520f5,#0b1520c9),url('/media/addon-06-airline-prep.jpg') center/cover; }
+@media(prefers-reduced-motion:reduce){.flight-scene{height:auto;min-height:65svh}.flight-stage{position:relative;height:65svh}.flight-silhouette,.flight-cloud-layer{transform:translate(-50%,0)}.flight-ground{transform:none}.horizon-footer{background-image:none}}
+
+/* Shared cinematic aircraft: one canvas, no illustrated substitute. */
+html[data-flight-visible="true"] .horizon-aircraft { opacity:1 !important; z-index:3; }
+html[data-flight-visible="false"]:has(#flight-takeoff) .horizon-aircraft { transition:opacity .25s ease; }
+@media(max-width:1023px) {
+  html[data-flight-visible="true"] .horizon-aircraft { display:block; }
+}
+.flight-scene-copy { z-index:2; }
+/* Original animated footer, with a restrained editorial palette. */
+.site-footer.horizon-footer { min-height:100svh; background:#eae3de; color:#172e3b; }
+.site-footer.horizon-footer .footer-media { display:block; opacity:1; }
+.site-footer.horizon-footer .footer-inner { color:#172e3b; }
+.site-footer.horizon-footer .brand-name { color:#172e3b; }
+.site-footer.horizon-footer .contact-list a,.site-footer.horizon-footer .contact-list span { color:#263e49; }
+.site-footer.horizon-footer .contact-list svg,.site-footer.horizon-footer .socials a { color:#76532e; }
+.site-footer.horizon-footer .legal { color:#354a55; }
+.site-footer.horizon-footer .footer-inner a:hover { color:#8b5d32; }
+@media(min-width:1101px) {
+  .site-footer.horizon-footer .footer-media::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(245,239,229,.95),rgba(245,239,229,.72) 30%,transparent 65%),linear-gradient(0deg,rgba(245,239,229,.85),transparent 20%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-footer.horizon-footer { background-image:url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4f690bd1-881a-4192-82f2-d714d34c8fb9.png"); }
+  .site-footer.horizon-footer .footer-inner { background:rgba(245,239,229,.9); }
+}
+
+/* Side-on runway: fixed horizon, horizontal centreline, no head-on perspective. */
+.flight-takeoff .flight-ground,.flight-landing .flight-ground { inset:60% 0 0; transform:none; background:linear-gradient(#63786d 0 14%,#354c43 14% 100%); }
+.flight-takeoff .flight-runway,.flight-landing .flight-runway { inset:12% -2% auto; height:35%; border:0; border-block:2px solid #e7e2cd; background:repeating-linear-gradient(90deg,transparent 0 65px,#f5e7ca 65px 110px,transparent 110px 165px) center/100% 3px no-repeat,#303b43; box-shadow:0 4px 12px #17252c55; }
+.flight-takeoff .flight-runway { background-position:calc(var(--flight)*-500px) center; }
+.flight-landing .flight-runway { background-position:calc(var(--flight)*500px) center; }
+.flight-cruise .flight-cloud-layer { transform:translate3d(calc(var(--flight)*-16%),calc(var(--flight)*4%),0) scale(1.22); }
+@media(prefers-reduced-motion:reduce){.flight-cruise .flight-cloud-layer{transform:none}.flight-takeoff .flight-runway,.flight-landing .flight-runway{background-position:center}}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flight-takeoff,.flight-landing { height:240svh; }
+  .flight-cruise { height:340svh; }
+  html[data-flight-visible="true"] .horizon-aircraft { opacity:var(--aircraft-scene-opacity,1) !important; transition:opacity .12s linear; }
+  .flight-cruise .flight-cloud-layer { transform:translate3d(calc(var(--flight)*-22%),calc(var(--flight)*7%),0) scale(1.35); }
+}
